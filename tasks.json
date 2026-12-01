@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "groups": {
+    "cutout": [
+      "box-01",
+      "box-02",
+      "box-03",
+      "box-04"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use CanvasEval in your research, please cite it using this metadata."
+title: "CanvasEval: computer-use tasks on canvas apps, graded from the saved file"
+type: software
+authors:
+  - family-names: "Katcher"
+    given-names: "Arthur"
+abstract: "Computer-use tasks on canvas apps, where the agent gets no accessibility tree and works from pixels alone. Each answer is the file the app saves, graded from 0 to 1 against a person's own work. First task group: cutout, on Figma."
+version: 0.1.0
+date-released: 2026-12-01
+repository-code: "https://github.com/arthurkatcher/canvaseval"
+license: Apache-2.0
+keywords:
+  - computer use
+  - benchmark
+  - GUI agents
+  - canvas
+  - Figma

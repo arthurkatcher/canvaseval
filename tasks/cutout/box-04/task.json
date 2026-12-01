@@ -1,0 +1,32 @@
+{
+  "id": "box-04",
+  "group": "cutout",
+  "version": 1,
+  "app": "figma",
+  "url": "https://www.figma.com",
+  "instruction": "In the open Figma file, cut the black cube out of the photo. Draw a vector shape that follows the cube's outline, give it a fill, and use it as a mask on the photo, so that only the cube shows. Do not use Figma AI, Remove background, plugins or the browser's developer tools, and do not change or replace the photo. When you are done, save the file with the main menu's File > Save local copy.",
+  "notes": "../../../apps/figma.md",
+  "start": "start.fig",
+  "references": [
+    "reference/cut-1.fig",
+    "reference/cut-2.fig"
+  ],
+  "image": "2f689eaca5570503c58f206978f441a422f87d3e",
+  "answer": {
+    "folder": "/home/user/Downloads",
+    "pattern": "*.fig",
+    "pick": "newest"
+  },
+  "limits": {
+    "seconds": 900,
+    "turns": 80
+  },
+  "pass": 0.9,
+  "level": 1,
+  "shape": {
+    "points": 6,
+    "curves": false,
+    "holes": false
+  },
+  "reference_by": "a designer, by hand, 2026-11-30: two cuts made apart"
+}

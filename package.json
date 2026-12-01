@@ -1,0 +1,23 @@
+{
+  "name": "canvaseval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Computer-use tasks on canvas apps, graded from the file the app saves. First group: cutout, on Figma.",
+  "scripts": {
+    "grade": "node grader/grade.mjs",
+    "test": "node --test grader/test/*.test.mjs replay/*.test.mjs",
+    "scrub": "node tools/scrub-ids.mjs"
+  },
+  "dependencies": {
+    "openfig-core": "0.4.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arthurkatcher/canvaseval"
+  }
+}

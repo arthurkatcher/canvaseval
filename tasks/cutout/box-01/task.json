@@ -1,0 +1,32 @@
+{
+  "id": "box-01",
+  "group": "cutout",
+  "version": 2,
+  "app": "figma",
+  "url": "https://www.figma.com",
+  "instruction": "In the open Figma file, cut the cardboard box out of the photo. Draw a vector shape that follows the box's outline, lid and body, give it a fill, and use it as a mask on the photo, so that only the box shows. Do not use Figma AI, Remove background, plugins or the browser's developer tools, and do not change or replace the photo. When you are done, save the file with the main menu's File > Save local copy.",
+  "notes": "../../../apps/figma.md",
+  "start": "start.fig",
+  "references": [
+    "reference/cut-1.fig",
+    "reference/cut-2.fig"
+  ],
+  "image": "2174b2e7b41672d7b576d038b2b5e2e8ea5ad8e7",
+  "answer": {
+    "folder": "/home/user/Downloads",
+    "pattern": "*.fig",
+    "pick": "newest"
+  },
+  "limits": {
+    "seconds": 900,
+    "turns": 80
+  },
+  "pass": 0.9,
+  "level": 1,
+  "shape": {
+    "points": 11,
+    "curves": false,
+    "holes": false
+  },
+  "reference_by": "a designer, by hand, 2026-11-29: two cuts made apart"
+}
