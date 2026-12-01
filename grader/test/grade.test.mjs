@@ -76,3 +76,15 @@ test('box-03: Claude Sonnet 5.5, saved by Figma, passes', () => {
   assert.equal(g.pass, true, JSON.stringify(g))
   assert.ok(g.score >= 0.99 && g.points === 6, JSON.stringify(g))
 })
+
+// Real answers saved by Figma from Holo4-27B (H Company) on 2026-11-30, through Kubi's Holo arm with only screenshot,
+// zoom, act and wait: the best kept trial on each task, all close and all short of a pass. Holo4 placed every corner
+// on box-04 but about 3 px off where a pass needs about 2; on box-01 it skipped the lid's steps; on box-03 it missed
+// the pale top-left corner. box-02's file was saved by hand after Figma's CAPTCHA; the drawing is Holo4's.
+for (const [id, score, points] of [['box-01', 0.868, 8], ['box-02', 0.801, 6], ['box-03', 0.812, 6], ['box-04', 0.867, 6]]) {
+  test(`${id}: Holo4-27B, saved by Figma, scores ${score} and fails`, () => {
+    const g = grade(loadTask(`tasks/cutout/${id}`), `grader/test/answers/${id}-holo4.fig`)
+    assert.equal(g.pass, false, JSON.stringify(g))
+    assert.ok(Math.abs(g.score - score) < 0.002 && g.points === points, JSON.stringify(g))
+  })
+}

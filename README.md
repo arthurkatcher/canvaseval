@@ -71,13 +71,27 @@ The agent must not use Figma AI, including the editor's Agents panel and the fil
 
 ## Results
 
-One trial each, through Devin CLI, offered only screenshot, zoom, act and wait.
+**Claude**, one trial each, through Devin CLI, offered only screenshot, zoom, act and wait.
 
 | Model | Task | Score | IoU / edge | Turns, time, cost |
 |---|---|---|---|---|
 | Claude Opus 5.5 high, 2026-11-29 | box-01 | 0.994 | 0.993 / 0.987 | 15, 106 s, about $0.48 |
 | Claude Sonnet 5.5 high, 2026-11-30 | box-02 | 0.928 | 0.990 / 0.802 | 29, 222 s, about $0.41 |
 | Claude Sonnet 5.5 high, 2026-11-30 | box-03 | 1.0 | 0.994 / 1.0 | 13, 81 s, about $0.16 |
+
+**Holo4 by H Company**, through Kubi's Holo arm: screenshot, zoom, act and wait, with each click a point on Holo4's own 0 to 1000 grid over a 1280x720 screenshot; medium effort, 80 turns and 15 minutes a trial. The trials tried several briefs and setups (the full screen, a 1000x1000 window, the canvas zoomed on the object beforehand, higher effort, lower temperature). The best trial on each task:
+
+| Model | Task | Trials | Passes | Best | IoU / edge | Turns, time, cost |
+|---|---|---|---|---|---|---|
+| Holo4-27B, 2026-11-29 to 11-30 | box-01 | 32 | 1 | 0.961 | 0.989 / 0.904 | 37, 176 s, about $0.20 |
+| Holo4-27B, 2026-11-30 | box-02 | 6 | 0 | 0.801 | 0.955 / 0.482 | 65, 295 s, about $0.32 |
+| Holo4-27B, 2026-11-30 | box-03 | 11 | 0 | 0.812 | 0.902 / 0.574 | 32, 138 s, about $0.14 |
+| Holo4-27B, 2026-11-30 | box-04 | 8 | 0 | 0.867 | 0.984 / 0.647 | 32, 114 s, about $0.12 |
+| Holo4-35B-A3B, 2026-11-30 | box-01 | 1 | 0 | none | | 80 turns, 327 s, about $0.27 |
+
+- **Where Holo4 falls short:** in about 1 in 3 closed cuts its y coordinates slip, so the cut is the object's width but only 0.58 to 0.73 of its height. The rest miss small corners (box-01's lid steps, box-03's pale top-left corner) or place every corner 2 to 3 px off, where a pass needs about 2.
+- **The files:** the best kept answer on each task is a test, `grader/test/answers/box-0N-holo4.fig`. The box-01 pass (0.961) was lost with the screen it ran on, so box-01's test is the next best, 0.868. box-02's 0.801 was saved by hand after Figma's CAPTCHA; the drawing is Holo4's.
+- Holo4-35B-A3B ran out of turns before saving a file.
 
 To add a result, open a pull request with the saved `.fig`, its grade and how the agent ran (harness, tools, limits).
 
@@ -159,7 +173,7 @@ A `task.json`:
 
 - **Figma asks for a CAPTCHA at Save local copy.** Since 2026-11-30 the bench's account gets one on every save, so runs can't go unattended. The plan is to run `cutout` on an open-source editor hosted on the desktop itself, with no account and no CAPTCHA. It needs its own start files and references, a reader for its file format, and a check that its canvas really gives the agent no accessibility tree.
 - **Figma's terms.** Figma's Acceptable Use Policy, section 2, bans using the service "to generate synthetic data". Read it before running at scale.
-- **Checked mostly on edited files.** The real answers saved by Figma (the dry run, Claude Opus 5.5 on box-01, Claude Sonnet 5.5 on box-02 and box-03, Holo4-27B's mask above the photo) are tests. Which frames clip, what a hidden mask does, and whether Save local copy ever adds images were taken from Figma's docs and the file format.
+- **Checked mostly on edited files.** The real answers saved by Figma (the dry run, Claude Opus 5.5 on box-01, Claude Sonnet 5.5 on box-02 and box-03, Holo4-27B on all four tasks and its mask above the photo) are tests. Which frames clip, what a hidden mask does, and whether Save local copy ever adds images were taken from Figma's docs and the file format.
 
 ## License
 
