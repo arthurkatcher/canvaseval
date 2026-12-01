@@ -10,6 +10,7 @@ CanvasEval is a computer-use benchmark: tasks on canvas apps, graded from the fi
 - `grader/`: `grade.mjs` (the command), `lib/cut.mjs` (reads a `.fig` and works out what shows), `test/` (its tests and real answers saved by Figma).
 - `replay/`: renders a trial as a video.
 - `tools/scrub-ids.mjs`: blanks the Figma account ids in a `.fig`.
+- `tools/make-start.mjs`: makes a start file from a designer's cut (drops the mask group, keeps the photo where it sat).
 
 ## Commands
 

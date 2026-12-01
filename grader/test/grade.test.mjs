@@ -88,3 +88,11 @@ for (const [id, score, points] of [['box-01', 0.868, 8], ['box-02', 0.801, 6], [
     assert.ok(Math.abs(g.score - score) < 0.002 && g.points === points, JSON.stringify(g))
   })
 }
+
+// Holo4-27B's pass on box-05 (red cube) on 2026-12-01, same arm, temperature 0.3: six points, IoU 0.981, edge 0.941.
+// Figma asked for a CAPTCHA at Save local copy; Holo4 solved it and saved the file itself.
+test('box-05: Holo4-27B, saved by Figma, passes', () => {
+  const g = grade(loadTask('tasks/cutout/box-05'), 'grader/test/answers/box-05-holo4.fig')
+  assert.equal(g.pass, true, JSON.stringify(g))
+  assert.ok(Math.abs(g.score - 0.972) < 0.002 && g.points === 6, JSON.stringify(g))
+})
